@@ -1,0 +1,32 @@
+/*
+@title #1
+@by Simon Scarfe
+@license CC BY-NC-SA
+@details First thing I've put together - I'm getting to grips with syntax, tweaking things, and having a play
+*/
+
+setcpm(120/4)
+
+$: stack(
+  s("bd:4").struct("x ~ ~ ~").velocity(0.35),
+  s("hh").struct("~ x ~ x").velocity(0.4),
+  s("rd").struct("x(2,5)").velocity("0.6 0.4")
+)._scope()
+
+$: n(irand(5))
+    .scale("C:minor:pentatonic")
+    .s("vibraphone")
+    .lpf(1000)
+    .struct("x(5,16)")
+    .rib(1, 2)
+    .velocity(rand.range(0.6, 0.9))
+    .delay(0.5).delaytime(0.25).delayfeedback(0.4)
+
+$: n(irand(5))
+    .scale("C:minor:pentatonic")
+    .s("gm_fretless_bass")
+    .struct("x")
+    .transpose(-24)
+    .rib(1, 4)
+    .room(2)
+    ._pianoroll()
